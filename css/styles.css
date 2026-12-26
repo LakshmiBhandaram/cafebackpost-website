@@ -260,7 +260,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sand); outline-
 .page h2 { font-size: 22px; margin-top: 1.4em; }
 
 /* Games: keep the photo in view beside the longer text on wide screens */
-@media (min-width: 821px) { #games .split { align-items: start; } #games .split-photo { position: sticky; top: 100px; } }
+@media (min-width: 821px) { #games .split { align-items: start; } #games .games-side { position: sticky; top: 96px; } }
+#games .games-side .circles { margin-bottom: 0; }
 
 /* Menu photo strips (beverages / food) */
 .menu-photos { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin: 12px 0 24px; }
@@ -278,3 +279,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sand); outline-
 .nav-right { grid-column: 3; grid-row: 1; }
 
 .photo-note { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+/* Phones: photo, then the games text, then the Game Circles box */
+@media (max-width: 820px) {
+  #games .games-side { display: contents; }
+  #games .split-photo { order: 0; } #games .split > div:not(.games-side) { order: 1; } #games .circles { order: 2; margin-top: 0; }
+}
+/* Shorter photo on wide screens so the Game Circles box shows on landing */
+@media (min-width: 821px) { #games .games-side .split-photo img { aspect-ratio: 16/9; } #games.section { padding-top: 56px; } }
