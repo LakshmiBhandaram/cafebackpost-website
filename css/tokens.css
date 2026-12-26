@@ -1,0 +1,40 @@
+/* =========================================================
+   DESIGN TOKENS — change the look of the whole site here.
+   Colours come from the Cafe Back Post logo.
+   ========================================================= */
+:root {
+  color-scheme: light dark;
+
+  /* Brand colours */
+  --green:        #1f8a3a;   /* logo green */
+  --green-deep:   #12542a;   /* dark green for bands */
+  --beige:        #f4e9cc;   /* logo oval cream */
+  --sand:         #d9bf8c;   /* light brown */
+  --coffee:       #6b4428;   /* coffee brown */
+  --espresso:     #2a1b12;   /* darkest brown, footer */
+  --brick:        #b5482f;   /* brick wall accent, use sparingly */
+
+  /* Roles (light / dark mode) */
+  --bg:      light-dark(#fffdf8, #1c130d);
+  --surface: light-dark(#ffffff, #2a1d14);
+  --surface-alt: light-dark(#faf3e3, #241810);  /* soft beige for every other section */
+  --heading: light-dark(#12542a, #9fd8a9);      /* green headings */
+  --note:    light-dark(#6b4428, #d9bf8c);      /* footnotes: coffee brown / light brown at night */
+  --note-strong: light-dark(#12542a, #f4e9cc);
+  --ink:     light-dark(#2a1b12, #f4e9cc);
+  --muted:   light-dark(#6b5544, #cdb994);
+  --line:    light-dark(#e6d8b8, #3d2c20);
+
+  /* Type */
+  --font-display: 'Josefin Sans', 'Century Gothic', 'Futura', sans-serif;
+  --font-script:  'Josefin Sans', sans-serif;   /* small spaced caps for taglines */
+  --font-body:    'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape & spacing */
+  --radius:  14px;
+  --radius-pill: 999px;
+  --space:   clamp(16px, 4vw, 32px);
+  --max:     1200px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark]  { color-scheme: dark; }

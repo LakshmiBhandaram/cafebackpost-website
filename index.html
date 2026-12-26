@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe Back Post</title>
+  <meta name="claude:search" content="Website for a neighbourhood café that pairs specialty coffee with board games, pool and foosball. Visitors browse the menu, games, party options, photos and reviews, and find the address, hours and contact details. Cream and coffee-brown page with a green top bar and centred logo, like a small business landing page.">
+  <meta name="description" content="Cafe Back Post: specialty coffee, fresh drinks and games like pool, foosball and board games. Your neighbourhood hangout in Carmelaram, Bengaluru. Open daily 10 AM to 11 PM.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!-- Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Design tokens first, then styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Business details for Google (structured data) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Cafe Back Post",
+    "url": "https://cafebackpost.com",
+    "telephone": "+91-9902267606",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No.10, Shivasai Plaza, Caremalaram post, Hadosiddapura Village",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560035",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 10:00-23:00"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== HEADER: left links · centred logo · right actions ===== -->
+  <header class="site-header">
+    <div class="bar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav class="nav-left" aria-label="Sections">
+        <a href="#menu">Menu</a>
+        <a href="#games">Games</a>
+        <a href="#parties">Parties</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+
+      <a class="brand" href="#top" aria-label="Cafe Back Post home">
+        <img src="images/logo-small.png" alt="Cafe Back Post" width="83" height="66">
+      </a>
+
+      <div class="nav-right">
+        <a class="link-about" href="#about">About us</a>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Back%20Post%2C%20Shivasai%20Plaza%2C%20Hadosiddapura%2C%20Bengaluru%20560035" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+          <span>Get directions</span>
+        </a>
+        <a class="icon-btn call" href="tel:+919902267606" aria-label="Call +91 99022 67606">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+        </a>
+        <a class="icon-btn social" href="https://www.instagram.com/cafe_backpost/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+        </a>
+        <a class="icon-btn social" href="https://www.facebook.com/profile.php?id=61597704257916" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile drawer: same links, shown when the hamburger is tapped -->
+    <nav class="drawer" id="drawer" aria-label="Mobile menu" hidden>
+      <a href="#menu">Menu</a>
+      <a href="#games">Games</a>
+      <a href="#parties">Parties</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Back%20Post%2C%20Shivasai%20Plaza%2C%20Hadosiddapura%2C%20Bengaluru%20560035" target="_blank" rel="noopener">Get directions</a>
+      <a href="tel:+919902267606">Call +91 99022 67606</a>
+      <div class="drawer-social">
+        <a href="https://www.instagram.com/cafe_backpost/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597704257916" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== COVER IMAGE ===== -->
+    <section class="cover" aria-label="Inside Cafe Back Post">
+      <img src="images/cover.jpg" alt="Inside Cafe Back Post: brick walls, café tables, the pool table, games shelf and foosball" width="2000" height="1125">
+    </section>
+
+    <!-- ===== INTRO / ABOUT ===== -->
+    <section class="intro" id="about">
+      <div class="wrap">
+        <p class="kicker">Play · Sip · Repeat</p>
+        <h1>Coffee, games and good company</h1>
+        <p class="lede">Back Post is your neighbourhood café in Carmelaram, Bengaluru, where great coffee meets good games and even better conversations.</p>
+        <p>We brew specialty coffee and make fresh, functional drinks with care, never shortcuts. Rack up a game of pool, take on your friends at foosball or pick something from our board game shelf. It's a space to slow down: eat, sip and play, all under one roof.</p>
+        <div class="intro-meta">
+          <span class="open-badge" id="open-badge">Open daily · 10 AM to 11 PM</span>
+          <a class="btn btn-green" href="tel:+919902267606">Call 99022 67606</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFFERS (small awareness strip) ===== -->
+    <section class="offers" aria-label="Offers">
+      <div class="wrap">
+        <p><a href="https://www.instagram.com/cafe_backpost/" target="_blank" rel="noopener"><strong>Instagram followers</strong></a> get 5% off every order</p>
+        <p><strong>Members</strong> get 25% off every 5th order</p>
+        <p><strong>BP Legends</strong> on our scoreboard get 20% off</p>
+      </div>
+    </section>
+
+    <!-- ===== MENU (built from js/menu.js) ===== -->
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="menu-top">
+          <h2 class="label">Menu</h2>
+          <div class="tabs" role="tablist" aria-label="Menu sections">
+            <button type="button" role="tab" id="tab-bev" aria-controls="panel-bev" aria-selected="true">Beverages</button>
+            <button type="button" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false">Food</button>
+          </div>
+        </div>
+        <p class="menu-note">Freshly brewed, made with care. Prices in ₹. <span class="key"><i class="dot hot"></i>Hot <i class="dot iced"></i>Iced <span class="tag spicy">Spicy</span> <span class="tag sweet">Sweet</span></span></p>
+
+        <div class="menu-panel" id="panel-bev" role="tabpanel" aria-labelledby="tab-bev">
+          <div class="menu-photos">
+            <figure><img src="images/bev-cappuccino.jpg" alt="Cappuccino with latte art" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+            <figure><img src="images/bev-matcha-hot.jpg" alt="Hot matcha latte with latte art" loading="lazy"><figcaption>Matcha latte</figcaption></figure>
+            <figure><img src="images/bev-matcha-iced.jpg" alt="Iced matcha latte in a tall glass" loading="lazy"><figcaption>Iced matcha latte</figcaption></figure>
+            <figure><img src="images/bev-matcha-layered.jpg" alt="Layered iced matcha drink" loading="lazy"><figcaption>Layered iced matcha</figcaption></figure>
+            <figure><img src="images/bev-hot-chocolate.jpg" alt="Hot chocolate dusted with cocoa" loading="lazy"><figcaption>Hot chocolate</figcaption></figure>
+          </div>
+          <div class="size-head"><span>Regular</span><span>Large</span></div>
+          <div class="menu-list" id="bev-list"></div>
+          <div class="extras" id="extras"></div>
+        </div>
+
+        <div class="menu-panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
+          <div class="menu-photos">
+            <figure><img src="images/food-avocado-toast.jpg" alt="Avocado toast with chilli flakes and sesame, served with strawberries" loading="lazy"><figcaption>Avocado toast</figcaption></figure>
+            <figure><img src="images/food-toastizza.jpg" alt="Chicken toastizza with melted cheese on a wooden board" loading="lazy"><figcaption>Toastizza</figcaption></figure>
+            <figure><img src="images/food-pasta.jpg" alt="Creamy penne pasta with grilled garlic bread" loading="lazy"><figcaption>Pasta</figcaption></figure>
+            <figure><img src="images/food-english-breakfast.jpg" alt="English breakfast with sausages, baked beans, mushrooms, tomatoes and toast" loading="lazy"><figcaption>English breakfast</figcaption></figure>
+          </div>
+          <div id="food-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GAMES ===== -->
+    <section class="section alt" id="games">
+      <div class="wrap split">
+        <div class="split-photo"><img src="images/pool-table.jpg" alt="Pool table in the games area" width="1280" height="960" loading="lazy"></div>
+        <div>
+          <h2>Games</h2>
+          <p class="sub">One big, open space to play: on your own, with friends, or with people you've just met.</p>
+          <ul class="games">
+            <li><strong>Play together</strong> Pool, foosball, chess, carrom, housie / tambola, Chinese checkers, card games and Monopoly-style board games, from a shelf of 50+ board games</li>
+            <li><strong>Play solo</strong> Rubik's cubes, jigsaw puzzles and brain teasers</li>
+            <li><strong>Retro video games</strong> 10K+ classics to play on the big screen</li>
+          </ul>
+          <div class="rates">
+            <h4>Charges</h4>
+            <p><span>Pool / Foosball</span><b>₹129 per hour</b></p>
+            <p class="small">Free with a food order above ₹500</p>
+            <p><span>Board games, puzzles &amp; video games</span><b>Free</b></p>
+          </div>
+
+          <!-- Interest sign-up for game groups -->
+          <div class="circles">
+            <h3>BP Game Circles</h3>
+            <p class="tagline">Find your Player 2</p>
+            <p>Love foosball, chess or other multiplayer games but no one to play with? Tell us your favourite games. When enough people sign up for a game, we'll start a WhatsApp group so you can meet new people and plan games at Back Post.</p>
+            <a class="btn btn-primary" id="circles-link" href="https://forms.gle/B3eoWQpXx8YXud5ZA" target="_blank" rel="noopener">Join a Game Circle</a>
+          </div>
+          <p class="note"><b>BP Legends:</b> top score or fastest finish in one of our games? Ask our team to time and verify it. Get your name on the board and 20% off for as long as it stays there.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTIES ===== -->
+    <section class="section" id="parties">
+      <div class="wrap split reverse">
+        <div class="split-photo duo">
+          <img src="images/party-table.jpg" alt="Birthday party setup at Back Post: game-controller balloons, a Happy Birthday banner and cakes on the table" width="984" height="1200" loading="lazy">
+          <figure><img src="images/party-review.jpg" alt="Two young party guests holding a chalkboard that gives Cafe Back Post a 5-star rating" width="750" height="1000" loading="lazy"><figcaption>A 5-star review from our youngest guests</figcaption></figure>
+        </div>
+        <div>
+          <h2>Parties</h2>
+          <p class="sub">Celebrate with coffee, food and games, for small groups or gatherings of up to 50.</p>
+          <ul class="tags"><li>Birthdays</li><li>Team dinners</li><li>Reunions</li><li>Get-togethers</li><li>Kitty parties</li></ul>
+          <p>Message us on WhatsApp with your date and group size, and we'll help you plan it.</p>
+          <div class="actions">
+            <a class="btn btn-green" href="https://wa.me/919902267606?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20party%20at%20Back%20Post" target="_blank" rel="noopener">WhatsApp 99022 67606</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section alt" id="gallery">
+      <div class="wrap">
+        <div class="gallery-head">
+          <h2>Gallery</h2>
+          <div class="gallery-nav">
+            <button id="prev" type="button" aria-label="Previous photo">‹</button>
+            <button id="next" type="button" aria-label="Next photo">›</button>
+          </div>
+        </div>
+        <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery">
+          <figure><img src="images/storefront.jpg" alt="The neon sign at the entrance, Cafe Back Post" loading="lazy"><figcaption>Look for the neon sign</figcaption></figure>
+          <figure><img src="images/pool-regulars.jpg" alt="Regulars playing pool by the BP Legends boards" loading="lazy"><figcaption>Pool with the regulars</figcaption></figure>
+          <figure><img src="images/party-room.jpg" alt="A birthday group playing chess, pool and foosball" loading="lazy"><figcaption>A birthday afternoon of chess, pool and foosball</figcaption></figure>
+          <figure><img src="images/gallery-counter.jpg" alt="The coffee counter with espresso machine" loading="lazy"><figcaption>The coffee counter</figcaption></figure>
+          <figure><img src="images/memory-wall.jpg" alt="Wall of sticky notes and photos left by guests" loading="lazy"><figcaption>The memory wall</figcaption></figure>
+          <figure><img src="images/gallery-lounge.jpg" alt="Cosy lounge corner with sofa and armchairs" loading="lazy"><figcaption>The cosy corner</figcaption></figure>
+          <figure><img src="images/gallery-foosball.jpg" alt="Foosball table and floor seating" loading="lazy"><figcaption>Foosball and floor seating</figcaption></figure>
+        </div>
+        <p class="photo-note">Spotted yourself in a photo and would like it removed? Call or WhatsApp us on +91 99022 67606 and we'll take it down.</p>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS (filled from js/reviews.js) ===== -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="reviews-head">
+          <div>
+            <h2>What our guests say</h2>
+            <p class="score" id="review-score" hidden></p>
+          </div>
+          <a class="btn btn-green" id="review-link" href="https://g.page/r/CaHj7PiFmoUbEAE/review" target="_blank" rel="noopener">Leave us a Google review</a>
+        </div>
+        <div class="reviews" id="review-list"></div>
+        <p class="sub" id="review-empty">Reviews from Google will appear here soon. Visited us? We'd love to hear what you think.</p>
+      </div>
+    </section>
+
+    <!-- ===== VISIT ===== -->
+    <section class="section alt" id="visit">
+      <div class="wrap visit">
+        <div class="info">
+          <h3>Find us</h3>
+          <p>No.10, Shivasai Plaza, Caremalaram post,<br>Hadosiddapura Village, Bengaluru,<br>Karnataka 560035</p>
+          <p class="landmark">1st floor, above Domino’s</p>
+          <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Back%20Post%2C%20Shivasai%20Plaza%2C%20Hadosiddapura%2C%20Bengaluru%20560035" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="info">
+          <h3>Opening hours</h3>
+          <p class="big">Every day<br>10 AM to 11 PM</p>
+        </div>
+        <div class="info">
+          <h3>Get in touch</h3>
+          <p class="big">+91 99022 67606</p>
+          <div class="actions">
+            <a class="btn btn-green" href="tel:+919902267606">Call</a>
+            <a class="btn btn-line" href="https://wa.me/919902267606" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (business / legal details) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="images/logo-small.png" alt="Cafe Back Post" width="90" height="72">
+      <div>
+        <p><strong>Back Post</strong> (Cafe Back Post)</p>
+        <!-- If the POS team asks for the legal name, uncomment the next line: -->
+        <!-- <p>A sole proprietorship of Bhandaram Sai Varalakshmi</p> -->
+        <address>
+          <p>No.10, Shivasai Plaza, Caremalaram post, Hadosiddapura Village, Bengaluru, Karnataka 560035, India</p>
+          <p>Phone: <a href="tel:+919902267606">+91 99022 67606</a></p>
+        </address>
+      </div>
+      <div class="footer-links">
+        <a href="#visit">Hours &amp; location</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://www.instagram.com/cafe_backpost/" target="_blank" rel="noopener">Instagram @cafe_backpost</a>
+        <a href="https://www.facebook.com/profile.php?id=61597704257916" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> Back Post. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
