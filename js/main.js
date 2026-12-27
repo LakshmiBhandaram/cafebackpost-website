@@ -98,8 +98,13 @@ const TIMEZONE = 'Asia/Kolkata';
     const hour = Number(new Intl.DateTimeFormat('en-GB', {
       hour: 'numeric', hour12: false, timeZone: TIMEZONE
     }).format(new Date()));
-    const isOpen = hour >= HOURS.open && hour < HOURS.close;
-    badge.textContent = isOpen ? 'Open now · until 11 PM' : 'Closed now · opens at 10 AM';
+    // Special one-day hours, e.g. New Year's Eve (date in Bengaluru time: close hour, label)
+    const SPECIAL = { '2026-12-31': { close: 24, label: 'midnight' } };
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: TIMEZONE }).format(new Date());
+    const special = SPECIAL[today];
+    const close = special ? special.close : HOURS.close;
+    const isOpen = hour >= HOURS.open && hour < close;
+    badge.textContent = isOpen ? `Open now · until ${special ? special.label : '11 PM'}` : 'Closed now · opens at 10 AM';
     badge.classList.add(isOpen ? 'is-open' : 'is-closed');
   }
 }
@@ -148,4 +153,13 @@ const TIMEZONE = 'Asia/Kolkata';
 {
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+}
+
+// ---- Feature: time-limited content (banner, special hours) disappears by itself ----
+{
+  const now = Date.now();
+  document.querySelectorAll('[data-ends]').forEach(el => {
+    if (now >= Date.parse(el.dataset.ends)) el.remove();
+    else if (el.id === 'event-banner') el.closest('.cover')?.classList.add('has-event');
+  });
 }
