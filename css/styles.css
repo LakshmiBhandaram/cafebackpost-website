@@ -286,3 +286,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sand); outline-
 }
 /* Shorter photo on wide screens so the Game Circles box shows on landing */
 @media (min-width: 821px) { #games .games-side .split-photo img { aspect-ratio: 16/9; } #games.section { padding-top: 56px; } }
+
+/* ---------- Event banner on the cover (e.g. New Year's Eve) ---------- */
+.cover.has-event { height: clamp(380px, 60vh, 600px); }
+.event {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center;
+  text-align: center; padding: 64px var(--space) 70px; color: #fff;
+  background: radial-gradient(ellipse 70% 65% at 50% 48%, rgba(20,14,10,.72), rgba(20,14,10,.45) 65%, rgba(20,14,10,.2) 100%);
+}
+.event-kicker { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .3em; font-size: 13px; color: var(--beige); margin: 0 0 12px; }
+.event h2 { color: #fff; font-size: clamp(30px, 5.5vw, 60px); letter-spacing: .12em; line-height: 1.1; margin: 0 0 14px; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.event-line { font-size: clamp(16px, 1.8vw, 19px); font-weight: 400; max-width: 34ch; margin: 0 0 18px; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.event-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+.event-meta span {
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: .14em; font-size: 12px;
+  padding: 8px 16px 6px; border: 1px solid rgba(244,233,204,.6); border-radius: var(--radius-pill); color: var(--beige); background: rgba(18,84,42,.7);
+}
+.special-hours { font-weight: 600; color: var(--heading); margin: 0; }
